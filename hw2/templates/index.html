@@ -1,15 +1,34 @@
 {% extends "layout.html" %}
-{% block content %}
-    <h2>Guestbook</h2>
 
-    <h3>Sign <a href="{{ url_for('sign') }}">here</a></h3>
-    <h3>Entries</h3>
-    {% for entry in entries %}
-        <p class=entry>
-            {{ entry.name }} &lt;{{ entry.email }}&gt;
-	    <br>signed on {{ entry.signed_on }}<br>
-	    {{ entry.message }}
-        </p>
-    {% endfor %}
+{% block content %}
+
+    <h2>Song List</h2>
+
+    <h3><a href="{{ url_for('sign') }}">Add a new song</a></h3>
+
+    <table class="song-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Artist</th>
+                <th>Genre</th>
+                <th>Release Date</th>
+                <th>Lyrics</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for song in entries %}
+                <tr>
+                    <td>{{ song.title }}</td>
+                    <td>{{ song.artist }}</td>
+                    <td>{{ song.genre }}</td>
+                    <td>{{ song.release_date }}</td>
+                    <td>{{ song.lyrics }}</td>
+                    <td>{{ song.rating }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
 {% endblock %}

@@ -26,7 +26,7 @@ class model:
                 title TEXT,
                 artist TEXT,
                 genre TEXT,
-                release_date TEXT,
+                release_date DATE,
                 lyrics TEXT,
                 rating REAL
             )"""
