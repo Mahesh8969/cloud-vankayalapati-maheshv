@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+    <h2>Song List</h2>
+
+    <table class="song-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Artist</th>
+                <th>Genre</th>
+                <th>Release Date</th>
+                <th>Lyrics</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for song in entries %}
+                <tr>
+                    <td>{{ song.title }}</td>
+                    <td>{{ song.artist }}</td>
+                    <td>{{ song.genre }}</td>
+                    <td>{{ song.release_date }}</td>
+                    <td>{{ song.lyrics }}</td>
+                    <td>{{ song.rating }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

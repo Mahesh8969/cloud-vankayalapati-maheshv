@@ -5,6 +5,7 @@ import flask
 from flask.views import MethodView
 from index import Index
 from sign import Sign
+from views import views
 
 app = flask.Flask(__name__)       # our Flask app
 
@@ -14,6 +15,10 @@ app.add_url_rule('/',
 
 app.add_url_rule('/sign',
                  view_func=Sign.as_view('sign'),
+                 methods=['GET', 'POST'])
+
+app.add_url_rule('/views',
+                 view_func=views.as_view('views'),
                  methods=['GET', 'POST'])
 
 if __name__ == '__main__':

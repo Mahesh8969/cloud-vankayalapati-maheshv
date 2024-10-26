@@ -1,34 +1,15 @@
-{% extends "layout.html" %}
-
-{% block content %}
-
-    <h2>Song List</h2>
-
-    <h3><a href="{{ url_for('sign') }}">Add a new song</a></h3>
-
-    <table class="song-table">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Artist</th>
-                <th>Genre</th>
-                <th>Release Date</th>
-                <th>Lyrics</th>
-                <th>Rating</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for song in entries %}
-                <tr>
-                    <td>{{ song.title }}</td>
-                    <td>{{ song.artist }}</td>
-                    <td>{{ song.genre }}</td>
-                    <td>{{ song.release_date }}</td>
-                    <td>{{ song.lyrics }}</td>
-                    <td>{{ song.rating }}</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-{% endblock %}
+{% extends "layout.html" %}
+
+{% block content %}
+
+	<h2>Song Application</h2>
+	<p>Discover and add your favorite songs.</p>
+
+	<h3>
+        <button onclick="window.location.href='{{ url_for('views') }}'">View Song</button>
+	</h3>
+	<h3>
+        <button onclick="window.location.href='{{ url_for('sign') }}'">Add a new song</button>
+	</h3>
+
+{% endblock %}
