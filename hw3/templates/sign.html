@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h2>Add a New Song</h2>
+    
+    <form action="{{ url_for('sign') }}" method="post" class="song-form">
+        <!-- Song Title -->
+        <label for="title">Song Title:</label>
+        <input type="text" name="title" id="title" required>
+        
+        <!-- Artist -->
+        <label for="artist">Artist:</label>
+        <input type="text" name="artist" id="artist" required>
+
+        <!-- Genre -->
+        <label for="genre">Genre:</label>
+        <input type="text" name="genre" id="genre">
+
+        <!-- Release Date -->
+        <label for="release_date">Release Date:</label>
+        <input type="date" name="release_date" id="release_date">
+
+        <!-- Lyrics -->
+        <label for="lyrics">Lyrics:</label>
+        <textarea name="lyrics" id="lyrics"></textarea>
+
+        <!-- Rating -->
+        <label for="rating">Rating (1-5):</label>
+        <input type="text" name="rating" id="rating" required>
+
+        <!-- Submit Button -->
+        <input type="submit" value="Add Song">
+    </form>
+{% endblock %}

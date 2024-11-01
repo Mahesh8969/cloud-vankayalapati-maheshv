@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+	<h2>Song Application</h2>
+	<p>Discover and add your favorite songs.</p>
+
+	<h3>
+        <button onclick="window.location.href='{{ url_for('views') }}'">View Song</button>
+	</h3>
+	<h3>
+        <button onclick="window.location.href='{{ url_for('sign') }}'">Add a new song</button>
+	</h3>
+
+{% endblock %}

@@ -1,0 +1,13 @@
+FROM python:alpine
+
+LABEL maintainer="maheshv@pdx.edu"
+
+COPY . /app
+
+WORKDIR /app
+
+RUN pip install --no-cache -r requirements.txt
+
+ENTRYPOINT ["python3"]
+
+CMD ["app.py"]
