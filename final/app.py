@@ -1,19 +1,25 @@
 from flask import Flask, render_template, request, jsonify
-from yelp_service import fetch_restaurants
-from google_service import calculate_travel_time
-from chatgpt_service import get_chatgpt_recommendations
+from api.yelp_service import fetch_restaurants
+from api.google_service import calculate_travel_time
+from api.chatgpt_service import get_chatgpt_recommendations
 import os
 
-app = Flask(
-    __name__,
-    template_folder=os.path.abspath("./templates"),  # Absolute path to templates folder
-    static_folder=os.path.abspath("./static"),       # Absolute path to static folder
-    static_url_path="/static"                        # URL prefix for static files
-)
+app = Flask( __name__)
+
 # Home route to serve the HTML file
 @app.route("/")
 def index():
     return render_template("index.html")
+
+# Endpoint to generate the Google Maps API script URL
+@app.route("/api/maps-script")
+def maps_script():
+    google_api_key = os.getenv("GOOGLE_API_KEY")  # Load the API key from environment variables
+    if not google_api_key:
+        return jsonify({"error": "Google API key is not configured"}), 500
+
+    script_url = f"https://maps.googleapis.com/maps/api/js?key={google_api_key}&libraries=places&callback=initAutocomplete"
+    return jsonify({"script_url": script_url})
 
 # Recommendation route
 @app.route("/recommend", methods=["POST"])
