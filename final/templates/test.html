@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Places Autocomplete Test</title>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCRFrw6l2ocq9SFW00h01q6m6BVr_SPpjQ&libraries=places&callback=initAutocomplete" async defer></script>
+    <script>
+        let autocomplete;
+
+        function initAutocomplete() {
+            const locationInput = document.getElementById("location");
+            autocomplete = new google.maps.places.Autocomplete(locationInput, {
+                types: ["geocode"]
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>Test Autocomplete</h1>
+    <input id="location" type="text" placeholder="Enter a location">
+</body>
+</html>
