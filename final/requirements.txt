@@ -1,0 +1,8 @@
+wheel
+flask
+google-cloud-datastore
+google-cloud-firestore
+gunicorn
+rsa
+requests
+openai
