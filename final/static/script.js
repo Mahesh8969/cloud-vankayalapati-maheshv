@@ -1,5 +1,34 @@
 let autocomplete; // Global variable for Google Autocomplete
+let googleApiKey; // Variable to store the API key dynamically fetched from the backend
 
+// Fetch Google API key dynamically from the backend
+async function fetchGoogleApiKey() {
+    try {
+        const response = await fetch("/api/maps-script");
+        if (!response.ok) {
+            throw new Error("Failed to fetch Google Maps API script URL");
+        }
+
+        const data = await response.json();
+        if (data.script_url) {
+            // Extract the API key from the script URL
+            const urlParams = new URLSearchParams(new URL(data.script_url).search);
+            googleApiKey = urlParams.get("key"); // Store the API key in the variable
+            console.log("Fetched Google API Key:", googleApiKey);
+            return data.script_url; // Return the full script URL
+        } else {
+            throw new Error("Script URL not found in response");
+        }
+    } catch (error) {
+        console.error("Error fetching Google API Key:", error);
+        alert("Failed to fetch Google Maps API. Please try again later.");
+        throw error; // Rethrow the error to handle it properly
+    }
+}
+
+//require('dotenv').config();
+
+  // const google_api_key = process.env.GOOGLE_API_KEY;
 // Initialize Google Maps Autocomplete
 function initAutocomplete() {
     console.log("Initializing Google Maps Autocomplete...");
@@ -22,28 +51,43 @@ function initAutocomplete() {
     });
 }
 
-// Dynamically load the Google Maps API after the script is loaded
-function loadGoogleMapsAPI() {
-    const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyCRFrw6l2ocq9SFW00h01q6m6BVr_SPpjQ&libraries=places&callback=initAutocomplete`;
-    script.async = true;
-    script.defer = true;
+// Dynamically load the Google Maps API using the backend-generated script URL
+async function loadGoogleMapsAPI() {
+    try {
+        // Fetch the script URL from the backend
+        const response = await fetch("/api/maps-script");
+        if (!response.ok) {
+            throw new Error("Failed to fetch Google Maps API script URL");
+        }
 
-    // Error handling in case the API fails to load
-    script.onerror = () => {
-        alert("Failed to load Google Maps API. Please check your API key.");
-    };
+        const data = await response.json();
+        console.log(data.script_url)
+        if (data.script_url) {
+            // Create a script element to load the API dynamically
+            const script = document.createElement("script");
+            script.src = data.script_url;
+            script.async = true;
+            script.defer = true;
 
-    document.head.appendChild(script);
+            script.onerror = () => {
+                alert("Failed to load Google Maps API.");
+            };
+
+            document.head.appendChild(script); // Append the script to the document
+        } else {
+            throw new Error("Script URL not found in response");
+        }
+    } catch (error) {
+        console.error("Error loading Google Maps API:", error);
+        alert("Failed to load Google Maps API. Please try again later.");
+    }
 }
 
-// Function to fetch address from latitude and longitude using Google Geocoding API
+// Function to fetch address from latitude and longitude using the backend geocoding endpoint
 async function getAddressFromCoordinates(lat, lon) {
-    const apiKey = "AIzaSyCRFrw6l2ocq9SFW00h01q6m6BVr_SPpjQ"; // Your Google API key
-    const url = `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lon}&key=${apiKey}`;
-
+    const url = `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lon}&key=${googleApiKey}`; // Call the backend API
     try {
-        const response = await fetch(url); // Fetch geocoding data
+        const response = await fetch(url); // Fetch geocoding data from backend
         if (!response.ok) throw new Error("Failed to fetch address");
         const data = await response.json();
         // Return the first formatted address, or "Address not found" if no results
@@ -139,3 +183,4 @@ document.getElementById("searchForm").onsubmit = async function (e) {
 
 // Load the Google Maps API dynamically
 loadGoogleMapsAPI();
+fetchGoogleApiKey();
