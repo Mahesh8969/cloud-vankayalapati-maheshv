@@ -1,7 +1,14 @@
-let autocomplete; // Global variable for Google Autocomplete
-let googleApiKey; // Variable to store the API key dynamically fetched from the backend
+/** Global variable for Google Autocomplete */
+let autocomplete;
 
-// Fetch Google API key dynamically from the backend
+/** Variable to store the API key dynamically fetched from the backend */
+let googleApiKey;
+
+/**
+ * Fetches Google API key dynamically from the backend
+ * @returns {Promise<string>} The Google Maps script URL containing the API key
+ * @throws {Error} If the API key fetch fails
+ */
 async function fetchGoogleApiKey() {
     try {
         const response = await fetch("/api/maps-script");
@@ -28,8 +35,12 @@ async function fetchGoogleApiKey() {
 
 //require('dotenv').config();
 
-  // const google_api_key = process.env.GOOGLE_API_KEY;
-// Initialize Google Maps Autocomplete
+// const google_api_key = process.env.GOOGLE_API_KEY;
+
+/**
+ * Initializes Google Maps Autocomplete functionality
+ * Sets up autocomplete for location input with US-only restriction
+ */
 function initAutocomplete() {
     console.log("Initializing Google Maps Autocomplete...");
     const locationInput = document.getElementById("location");
@@ -51,7 +62,10 @@ function initAutocomplete() {
     });
 }
 
-// Dynamically load the Google Maps API using the backend-generated script URL
+/**
+ * Dynamically loads the Google Maps API using the backend-generated script URL
+ * Creates and appends script tag with API URL to document head
+ */
 async function loadGoogleMapsAPI() {
     try {
         // Fetch the script URL from the backend
@@ -83,7 +97,12 @@ async function loadGoogleMapsAPI() {
     }
 }
 
-// Function to fetch address from latitude and longitude using the backend geocoding endpoint
+/**
+ * Fetches address from latitude and longitude using Google Geocoding API
+ * @param {number} lat - Latitude coordinate
+ * @param {number} lon - Longitude coordinate
+ * @returns {Promise<string|null>} Formatted address or null if fetch fails
+ */
 async function getAddressFromCoordinates(lat, lon) {
     const url = `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lon}&key=${googleApiKey}`; // Call the backend API
     try {
@@ -98,7 +117,11 @@ async function getAddressFromCoordinates(lat, lon) {
     }
 }
 
-// Add event listener to "Use Current Location" button
+/**
+ * Event listener for "Use Current Location" button
+ * Uses browser's geolocation API to get current coordinates
+ * Converts coordinates to address using Google Geocoding
+ */
 document.getElementById("currentLocationBtn").addEventListener("click", () => {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
@@ -119,7 +142,11 @@ document.getElementById("currentLocationBtn").addEventListener("click", () => {
     }
 });
 
-// Handle form submission for recommendations
+/**
+ * Handles form submission for restaurant recommendations
+ * Sends form data to backend and updates UI with results
+ * @param {Event} e - Form submission event
+ */
 document.getElementById("searchForm").onsubmit = async function (e) {
     e.preventDefault(); // Prevent default form submission
 
@@ -181,6 +208,6 @@ document.getElementById("searchForm").onsubmit = async function (e) {
     }
 };
 
-// Load the Google Maps API dynamically
+// Initialize Google Maps functionality
 loadGoogleMapsAPI();
 fetchGoogleApiKey();
